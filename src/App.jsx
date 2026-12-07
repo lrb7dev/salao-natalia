@@ -1,13 +1,11 @@
-import { useEffect } from 'react'
-import { supabase } from './lib/supabase'
+import Agenda from './pages/Agenda';
 
 function App() {
-  useEffect(() => {
-    supabase.from('agendamentos').select('*').limit(1).then(({ error }) => {
-      if (error) console.error('ERRO:', error)
-      else console.log('✅ Supabase conectado!')
-    })
-  }, [])
-  return <h1 style={{ padding: 24 }}>Salão da Natália</h1>
+  return (
+    <div style={{ height: '100vh', margin: 0, padding: 0 }}>
+      <Agenda />
+    </div>
+  );
 }
-export default App
+
+export default App;
