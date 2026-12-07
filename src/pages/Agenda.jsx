@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Clock, User } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import NovoAgendamentoSheet from '../components/NovoAgendamentoSheet';
+import MenuStatus from '../components/MenuStatus';
 
 export default function Agenda() {
   const [dataSelecionada, setDataSelecionada] = useState(new Date());
@@ -11,6 +12,8 @@ export default function Agenda() {
   
   // Estado para forçar a atualização da lista quando um novo item for salvo
   const [atualizacao, setAtualizacao] = useState(0);
+
+  const [agendamentoSelecionado, setAgendamentoSelecionado] = useState(null);
 
   // Busca os agendamentos no Supabase (Corrigido para o ESLint)
   useEffect(() => {
@@ -95,7 +98,7 @@ export default function Agenda() {
           </div>
         ) : (
           agendamentos.map(agendamento => (
-            <div key={agendamento.id} style={styles.card}>
+            <div key={agendamento.id} style={styles.card} onClick={() => setAgendamentoSelecionado(agendamento)}>
               <div style={styles.cardHeader}>
                 <span style={styles.horaBadge}>
                   <Clock size={16} style={{ marginRight: 4 }} /> {formatarHora(agendamento.data_hora)}
@@ -131,6 +134,13 @@ export default function Agenda() {
         dataSelecionada={dataSelecionada}
         onSalvar={() => setAtualizacao(prev => prev + 1)} 
       />
+
+        {/* Menu de Status */}
+        <MenuStatus 
+            agendamento={agendamentoSelecionado}
+            onClose={() => setAgendamentoSelecionado(null)}
+            onStatusAtualizado={() => setAtualizacao(prev => prev + 1)}
+        />
     </div>
   );
 }
