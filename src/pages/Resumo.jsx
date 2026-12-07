@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { DollarSign, CalendarDays, TrendingUp } from 'lucide-react';
+import { CalendarDays, TrendingUp } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export default function Resumo() {
